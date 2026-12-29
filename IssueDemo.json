@@ -1,0 +1,134 @@
+{
+  "format": "shotdesk-1",
+  "shots": [
+    {
+      "code": "S01-01",
+      "intent": "交接演练 · 两个测试条",
+      "action": "切到后期，核对现场圈选与两个粗剪的差异。",
+      "pickup": "",
+      "geo": {
+        "a": [
+          120,
+          120
+        ],
+        "b": [
+          415,
+          106
+        ],
+        "c": [
+          212,
+          269
+        ],
+        "p": [
+          223,
+          69
+        ],
+        "w": [
+          275,
+          146
+        ],
+        "angle": 96,
+        "useWall": true
+      },
+      "takes": [
+        {
+          "file": "Take01.mp4",
+          "rate": "好条",
+          "note": "现场首选",
+          "number": 1
+        },
+        {
+          "file": "Take02.mp4",
+          "rate": "备选",
+          "note": "保留备选",
+          "number": 2
+        }
+      ],
+      "marks": [],
+      "reels": [
+        "",
+        ""
+      ],
+      "nextNumber": 3
+    },
+    {
+      "code": "S01-02",
+      "intent": "反应镜头",
+      "action": "",
+      "pickup": "补一条固定机位，表演结束后多留两秒",
+      "geo": {
+        "a": [
+          120,
+          120
+        ],
+        "b": [
+          415,
+          106
+        ],
+        "c": [
+          212,
+          269
+        ],
+        "p": [
+          223,
+          69
+        ],
+        "w": [
+          275,
+          146
+        ],
+        "angle": 96,
+        "useWall": true
+      },
+      "takes": [],
+      "marks": [],
+      "reels": [
+        "",
+        ""
+      ],
+      "nextNumber": 1
+    }
+  ],
+  "rows": [
+    {
+      "source": "",
+      "reference": "CutA.mp4",
+      "in_s": "0.0",
+      "out_s": "1.0",
+      "status": "unmatched",
+      "source_in_s": "",
+      "source_out_s": "",
+      "duplicate": false
+    },
+    {
+      "source": "",
+      "reference": "CutA.mp4",
+      "in_s": "1.0",
+      "out_s": "2.0",
+      "status": "ambiguous",
+      "source_in_s": "",
+      "source_out_s": "",
+      "duplicate": false
+    },
+    {
+      "source": "Take02.mp4",
+      "reference": "CutB.mp4",
+      "in_s": "0.0",
+      "out_s": "1.0",
+      "status": "review",
+      "source_in_s": "2.0",
+      "source_out_s": "2.8",
+      "duplicate": false
+    },
+    {
+      "source": "Take02.mp4",
+      "reference": "CutB.mp4",
+      "in_s": "1.0",
+      "out_s": "2.0",
+      "status": "review",
+      "source_in_s": "3.0",
+      "source_out_s": "4.0",
+      "duplicate": false
+    }
+  ]
+}
