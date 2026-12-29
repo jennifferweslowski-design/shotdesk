@@ -2,43 +2,28 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Two cuts, one take, half a second apart. Try a frame comparison in your browser, then trace your own rough cut locally on an Apple silicon Mac.">
-<title>ShotDesk · Find the same frame in two cuts</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f4f3ef;--dim:#a7acb6;--line:#32343d;--gold:#ffbc7e;--mint:#85e0c7;background:#101116;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-body{margin:0 auto;width:min(1136px,92%)}
-nav,footer,.row,header,.controls,figcaption{display:flex;align-items:center;gap:12px}
-nav,footer,header,figcaption{justify-content:space-between}
-nav{padding:22px 0;border-bottom:1px solid var(--line)}
-strong{font-size:21px;letter-spacing:-.8px}
-small,p,footer{color:var(--dim)}
-small{font:12px ui-monospace,monospace;letter-spacing:.02em}
-a{color:var(--ink);text-underline-offset:4px}
-.action,button{border:1px solid #41434e;background:#202129;border-radius:8px;padding:10px 17px;font:600 14px/1.4 system-ui;color:inherit;cursor:pointer;text-decoration:none}
-.action,button[aria-pressed=true]{background:var(--gold);color:#201304;border-color:var(--gold)}
-button:disabled{opacity:.6;cursor:default}
-button:hover,.action:hover{filter:brightness(1.12)}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-header{margin:32px 0 24px;align-items:end;flex-wrap:wrap}
-h1{font-size:clamp(32px,4vw,51px);letter-spacing:-.05em;line-height:1.13;margin:0}
-p{margin:9px 0 0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-figure{margin:0;min-width:0}
-figcaption{padding:5px 0 10px;font:13px/1.4 ui-monospace,monospace;color:var(--gold)}
-figure+figure figcaption{color:var(--mint)}
-canvas{display:block;width:100%;height:auto;border-radius:7px;background:#1d1d24}
-output{color:var(--ink)}
-.controls{margin:22px 0 15px}
-input{min-width:0;flex:1;accent-color:var(--gold);cursor:ew-resize}
-#play{min-width:85px}
-#status{margin:0;color:var(--mint);font-size:15px}
-footer{margin:29px 0 24px;padding:16px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
-footer p{max-width:660px;margin:0}
-@media(max-width:700px){.pair{grid-template-columns:1fr;gap:10px}header{margin:18px 0 12px}nav{padding:14px 0}nav small,.optional{display:none}button,.action{padding:9px 11px}.controls{gap:7px;margin:14px 0}figcaption{padding:2px 0 5px}#play{min-width:62px}footer{margin-top:18px}}
-</style>
+<title>ShotDesk · Can you line up these two cuts?</title>
+<meta name="description" content="Two cuts, one take, 12 frames apart. Scrub the eclipse in your browser and see how to check a trim.">
+<link rel="canonical" href="https://jennifferweslowski-design.github.io/shotdesk/">
+<link rel="alternate" hreflang="en" href="https://jennifferweslowski-design.github.io/shotdesk/">
+<link rel="alternate" hreflang="zh-CN" href="https://jennifferweslowski-design.github.io/shotdesk/zh.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShotDesk · Can you line up these two cuts?">
+<meta property="og:description" content="Two cuts, one take, 12 frames apart. Scrub the eclipse in your browser and see how to check a trim.">
+<meta property="og:url" content="https://jennifferweslowski-design.github.io/shotdesk/">
+<meta property="og:image" content="https://jennifferweslowski-design.github.io/shotdesk/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A side-by-side comparison of two eclipse shots, 12 frames apart.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShotDesk · Can you line up these two cuts?">
+<meta name="twitter:description" content="Two cuts, one take, 12 frames apart. Scrub the eclipse in your browser and see how to check a trim.">
+<meta name="twitter:image" content="https://jennifferweslowski-design.github.io/shotdesk/share.png">
+<meta name="twitter:image:alt" content="A side-by-side comparison of two eclipse shots, 12 frames apart.">
+<link rel="stylesheet" href="demo.css">
+
 <nav><div class="row"><svg height="26" width="34" viewBox="0 0 34 26" aria-hidden="true" fill="#ffbc7e"><path d="M0 23 6 3h7L7 23zm10 0 6-20h7l-6 20zm10 0 6-20h7l-6 20z"/></svg><strong>ShotDesk</strong><small>0.6 / MAC</small></div>
-<div class="row"><a href="https://github.com/jennifferweslowski-design/shotdesk">GitHub</a><a class="action" href="https://github.com/jennifferweslowski-design/shotdesk/releases/tag/v0.6">Try on Mac</a></div></nav>
+<div class="row"><a id="lang" href="zh.html" hreflang="zh-CN" lang="zh-CN">中文</a><a href="https://github.com/jennifferweslowski-design/shotdesk">GitHub</a><a class="action" href="https://github.com/jennifferweslowski-design/shotdesk/releases/tag/v0.6">Try on Mac</a></div></nav>
 <main>
 <header><div><h1>Same take. Different trim.</h1><p>Cut B starts half a second earlier. Line up the eclipse in both cuts.</p></div>
 <button disabled id="lock" aria-pressed="false">Align +12 frames</button></header>
@@ -47,38 +32,9 @@ footer p{max-width:660px;margin:0}
 <figure><figcaption>CUT B · 3 SEC <output id="fb">FRAME 00</output></figcaption><canvas id="right" width="640" height="360" aria-label="Eclipse in cut B"></canvas></figure>
 </div>
 <div class="controls"><button disabled id="play">Play</button><button disabled id="prev" aria-label="Previous frame">−1</button><input disabled type="range" id="range" aria-label="Frame in cut A" min="0" max="47" step="1" value="22"><button disabled id="next" aria-label="Next frame">+1</button><small class="optional">24 FPS</small></div>
-<p id="status" role="status">Loading the two sample cuts…</p>
+<div class="share-row"><p id="status" role="status">Loading the two sample cuts…</p><button id="share" disabled>Copy frame link</button></div>
+<div id="result" role="status"></div>
 </main>
-<footer><p>Interactive sample with a known offset. The Mac app finds candidate shots in your local footage and flags uncertain matches for review. Apple silicon · Chinese UI · Unnotarized preview.</p><a href="https://github.com/jennifferweslowski-design/shotdesk/issues">Share feedback ↗</a></footer>
-<script>
-const el=id=>document.getElementById(id),bar=el('range'),align=el('lock'),play=el('play');
-let locked=false,playing=false,tick=0;
-const images=['A','C'].map(name=>{let img=new Image();img.src=name+'.jpg';return img});
-function draw(pos){
-  const n=Math.max(0,Math.min(47,pos));bar.value=n;
-  for(const [i,f] of [n,n+(locked?12:0)].entries()){
-    el(i?'right':'left').getContext('2d').drawImage(images[i],(f%8)*640,Math.floor(f/8)*360,640,360,0,0,640,360);
-    el(i?'fb':'fa').textContent='FRAME '+String(f).padStart(2,'0');
-  }
-}
-function label(){
-  align.setAttribute('aria-pressed',String(locked));
-  align.textContent=locked?'Aligned +12  ·  Reset':'Align +12 frames';
-  el('status').textContent=locked?'Same source frame. Step forward to check the match.':'Equal frame numbers. The two images are 12 frames apart.';
-}
-function stop(){playing=false;cancelAnimationFrame(tick);play.textContent='Play'}
-align.onclick=()=>{locked=!locked;label();draw(Number(bar.value))};
-bar.oninput=()=>{stop();draw(Number(bar.value))};
-for(const [id,step] of [['prev',-1],['next',1]])el(id).onclick=()=>{stop();draw(Number(bar.value)+step)};
-play.onclick=()=>{
- if(playing)return stop();
- playing=true;play.textContent='Pause';const start=performance.now(),at=Number(bar.value);
- function loop(now){if(playing){draw((at+Math.floor(Math.max(0,now-start)*.024))%48);tick=requestAnimationFrame(loop)}}
- tick=requestAnimationFrame(loop)
-};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-Promise.all(images.map(img=>img.decode())).then(()=>{
- draw(Number(bar.value));label();document.querySelectorAll('button,input').forEach(x=>x.disabled=false)
-}).catch(()=>{el('status').textContent='Could not load sample frames. Reload the page or download the sample cuts from GitHub.'});
-</script>
+<footer><p>Interactive sample with a known offset. The Mac app finds candidate shots in your local footage and flags uncertain matches for review. Apple silicon · Chinese UI · Unnotarized preview.</p><a href="https://github.com/jennifferweslowski-design/shotdesk/issues/1">Share feedback ↗</a></footer>
+<script src="demo.js"></script>
 </html>

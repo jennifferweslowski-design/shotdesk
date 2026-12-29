@@ -2,11 +2,11 @@
 
 **Which take made it into the cut?** Give ShotDesk a rough cut and a folder of candidate clips. It looks for matching frames on your Mac, shows the source beside the edit, and groups uncertain stretches for review.
 
-[Try the frame comparison in your browser](https://jennifferweslowski-design.github.io/shotdesk/) · [Mac download and demo video](https://github.com/jennifferweslowski-design/shotdesk/releases/tag/v0.6) · [Chinese guide](使用说明.md) · [Feedback](https://github.com/jennifferweslowski-design/shotdesk/issues)
+[Try the frame comparison in your browser](https://jennifferweslowski-design.github.io/shotdesk/) · [中文互动演示](https://jennifferweslowski-design.github.io/shotdesk/zh.html) · [Mac download and demo video](https://github.com/jennifferweslowski-design/shotdesk/releases/tag/v0.6) · [Chinese guide](使用说明.md) · [Feedback](https://github.com/jennifferweslowski-design/shotdesk/issues)
 
 [![Interactive example with two trims of a synthetic eclipse, twelve frames apart](docs/preview.png)](https://jennifferweslowski-design.github.io/shotdesk/)
 
-Cut B begins half a second earlier. At 24 fps, frame 22 of A lines up with frame 34 of B. Try **Align +12 frames** and drag the slider. The browser example uses a known offset and only the included sample frames. The native app estimates offsets from the footage.
+Cut B begins half a second earlier. At 24 fps, frame 22 of A lines up with frame 34 of B. Try **Align +12 frames** and drag the slider. Use **Copy frame link** to share the exact frame and alignment. The browser example uses a known offset and only the included sample frames. The native app estimates offsets from the footage.
 
 ## First run
 

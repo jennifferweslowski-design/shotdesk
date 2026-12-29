@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜头交接台 ShotDesk · 两版粗剪用的是同一条吗？</title>
+<meta name="description" content="同样是第 22 帧，日食的亮边却对不上。拖动画面，对齐 12 帧，看看剪辑入点怎样改变画面。">
+<link rel="canonical" href="https://jennifferweslowski-design.github.io/shotdesk/zh.html">
+<link rel="alternate" hreflang="en" href="https://jennifferweslowski-design.github.io/shotdesk/">
+<link rel="alternate" hreflang="zh-CN" href="https://jennifferweslowski-design.github.io/shotdesk/zh.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="镜头交接台 ShotDesk · 两版粗剪用的是同一条吗？">
+<meta property="og:description" content="同样是第 22 帧，日食的亮边却对不上。拖动画面，对齐 12 帧，看看剪辑入点怎样改变画面。">
+<meta property="og:url" content="https://jennifferweslowski-design.github.io/shotdesk/zh.html">
+<meta property="og:image" content="https://jennifferweslowski-design.github.io/shotdesk/share-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="两版日食画面并排对照，入点相差 12 帧。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="镜头交接台 ShotDesk · 两版粗剪用的是同一条吗？">
+<meta name="twitter:description" content="同样是第 22 帧，日食的亮边却对不上。拖动画面，对齐 12 帧，看看剪辑入点怎样改变画面。">
+<meta name="twitter:image" content="https://jennifferweslowski-design.github.io/shotdesk/share-zh.png">
+<meta name="twitter:image:alt" content="两版日食画面并排对照，入点相差 12 帧。">
+<link rel="stylesheet" href="demo.css">
+
+<nav><div class="row"><svg height="26" width="34" viewBox="0 0 34 26" aria-hidden="true" fill="#ffbc7e"><path d="M0 23 6 3h7L7 23zm10 0 6-20h7l-6 20zm10 0 6-20h7l-6 20z"/></svg><strong>ShotDesk</strong><small>0.6 / MAC</small></div>
+<div class="row"><a id="lang" href="index.html" hreflang="en" lang="en">EN</a><a href="https://github.com/jennifferweslowski-design/shotdesk">GitHub</a><a class="action" href="https://github.com/jennifferweslowski-design/shotdesk/releases/tag/v0.6">Mac 试用</a></div></nav>
+<main>
+<header><div><h1>两版粗剪用的是同一条吗？</h1><p>B 版提前半秒开始。看日食右侧的亮边，试着让两边画面对齐。</p></div>
+<button disabled id="lock" aria-pressed="false">对齐 +12 帧</button></header>
+<div class="pair">
+<figure><figcaption>A 版 · 2 秒 <output id="fa">第 0 帧</output></figcaption><canvas id="left" width="640" height="360" aria-label="A 版日食"></canvas></figure>
+<figure><figcaption>B 版 · 3 秒 <output id="fb">第 0 帧</output></figcaption><canvas id="right" width="640" height="360" aria-label="B 版日食"></canvas></figure>
+</div>
+<div class="controls"><button disabled id="play">播放</button><button disabled id="prev" aria-label="上一帧">−1</button><input disabled type="range" id="range" aria-label="A 版帧号" min="0" max="47" step="1" value="22"><button disabled id="next" aria-label="下一帧">+1</button><small class="optional">24 FPS</small></div>
+<div class="share-row"><p id="status" role="status">正在加载两版样片…</p><button id="share" disabled>复制当前帧链接</button></div>
+<div id="result" role="status"></div>
+</main>
+<footer><p>网页用已知偏移量的合成样片演示。Mac 应用可从本地原片中查找候选，把不确定的片段留给你复核。适用 Apple 芯片 Mac，简体中文界面，试用版未经 Apple 公证。</p><a href="https://github.com/jennifferweslowski-design/shotdesk/issues/1">反馈试用体验 ↗</a></footer>
+<script src="demo.js"></script>
+</html>
